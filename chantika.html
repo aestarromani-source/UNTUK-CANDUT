@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Chantika Ratu Herlambang 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8557a;
+    --blush: #f4a7b9;
+    --deep: #8b1a3a;
+    --cream: #fff5f7;
+    --gold: #d4a853;
+    --soft: #fce4ec;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+    mix-blend-mode: multiply;
+  }
+
+  /* Canvas for particles */
+  #canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Page */
+  .page {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  /* Envelope intro */
+  .envelope-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .envelope {
+    width: 180px; height: 130px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+  }
+  .envelope:hover { transform: scale(1.05) rotate(-2deg); }
+
+  .env-body {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border-radius: 4px;
+    border: 2px solid var(--blush);
+    box-shadow: 0 8px 32px rgba(232,85,122,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .env-body::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60%;
+    background: linear-gradient(to top, #f4a7b933, transparent);
+  }
+
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 65px;
+    background: linear-gradient(135deg, #f8cdd8, #f4a7b9);
+    clip-path: polygon(0 0, 50% 70%, 100% 0);
+    border-bottom: 2px solid var(--blush);
+    transform-origin: top center;
+    transition: transform 0.6s cubic-bezier(.4,2,.6,1);
+    z-index: 2;
+  }
+  .envelope.open .env-flap {
+    transform: rotateX(180deg);
+  }
+
+  .env-heart {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -30%);
+    font-size: 36px;
+    filter: drop-shadow(0 2px 6px rgba(232,85,122,0.4));
+    animation: heartbeat 1.6s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  .click-hint {
+    font-size: 14px;
+    color: var(--rose);
+    font-style: italic;
+    letter-spacing: 1px;
+    animation: pulse 2s ease infinite;
+  }
+
+  /* Main letter */
+  .letter {
+    display: none;
+    max-width: 680px;
+    width: 100%;
+    background: white;
+    border-radius: 2px;
+    padding: 60px 56px;
+    box-shadow:
+      0 2px 0 var(--blush),
+      0 4px 0 #f4a7b966,
+      0 20px 60px rgba(232,85,122,0.12),
+      inset 0 0 80px rgba(244,167,185,0.05);
+    position: relative;
+    animation: letterReveal 0.8s cubic-bezier(.4,2,.55,1) both;
+    border: 1px solid #f4a7b944;
+  }
+
+  .letter::before {
+    content: '';
+    position: absolute;
+    top: 20px; bottom: 20px;
+    left: 40px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--blush) 20%, var(--blush) 80%, transparent);
+    opacity: 0.4;
+  }
+
+  .letter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .letter-date {
+    font-size: 13px;
+    color: var(--rose);
+    letter-spacing: 2px;
+    font-style: italic;
+  }
+
+  .letter-deco {
+    font-size: 28px;
+    animation: spin 8s linear infinite;
+  }
+
+  .letter h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--deep);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .letter h1 span {
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .letter .subtitle {
+    font-size: 15px;
+    color: var(--blush);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+    opacity: 0.5;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--blush));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, var(--blush)); }
+  .divider span { font-size: 16px; }
+
+  .para {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #5a3040;
+    margin-bottom: 20px;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+  }
+  .para.visible { opacity: 1; transform: none; }
+
+  .para em {
+    color: var(--rose);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border-left: 3px solid var(--rose);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--deep);
+    opacity: 0;
+    transition: all 0.6s ease 0.3s;
+  }
+  .highlight-box.visible { opacity: 1; }
+
+  .signature {
+    margin-top: 48px;
+    text-align: right;
+  }
+  .signature .sign-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--blush);
+    margin-bottom: 8px;
+  }
+  .signature .sign-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    background: linear-gradient(135deg, var(--rose), var(--deep));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Reasons section */
+  .reasons {
+    max-width: 680px;
+    width: 100%;
+    margin-top: 48px;
+    display: none;
+  }
+
+  .reasons-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-style: italic;
+    color: var(--deep);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .reason-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .reason-card {
+    background: white;
+    border: 1px solid #f4a7b966;
+    border-radius: 8px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(232,85,122,0.06);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+  }
+  .reason-card.visible { opacity: 1; transform: none; }
+  .reason-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(232,85,122,0.15);
+  }
+
+  .reason-icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .reason-text {
+    font-size: 15px;
+    color: #5a3040;
+    line-height: 1.6;
+  }
+
+  /* Footer heart */
+  .footer-heart {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 48px;
+    animation: heartbeat 1.4s ease infinite;
+    display: none;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes letterReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<canvas id="canvas"></canvas>
+
+<div class="page">
+  <!-- Envelope -->
+  <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="env-body">
+        <div class="env-flap" id="envFlap"></div>
+        <div class="env-heart">💌</div>
+      </div>
+    </div>
+    <p class="click-hint">✦ klik untuk membuka ✦</p>
+  </div>
+
+  <!-- Letter -->
+  <div class="letter" id="letter">
+    <div class="letter-top">
+      <div class="letter-date" id="letterDate"></div>
+      <div class="letter-deco">🌹</div>
+    </div>
+
+    <h1>Untuk <span>Chantika Ratu Herlambang</span>,</h1>
+    <p class="subtitle">✦ yang selalu ada di hatiku ✦</p>
+
+    <p class="para" data-delay="0">
+      Chantika sayang, ada banyak kata yang ingin aku ucapkan, tapi rasanya tak ada kata yang cukup indah untuk menggambarkan betapa berartinya kamu bagiku.
+    </p>
+
+    <div class="divider"><span>❦</span></div>
+
+    <p class="para" data-delay="100">
+      Setiap hari bersamamu terasa seperti <em>hadiah yang tak ternilai</em>. Senyummu yang membuatku lupa segala lelah. Suaramu yang paling aku tunggu di setiap hari. Matamu yang membuatku merasa seperti di rumah.
+    </p>
+
+    <div class="highlight-box" id="quote">
+      "Kamu bukan hanya pacarku — kamu adalah alasan terbaikku untuk tersenyum setiap pagi."
+    </div>
+
+    <p class="para" data-delay="200">
+      Aku ingin kamu tahu, di hari-hari yang sulit sekalipun, bayangan wajahmu selalu jadi kekuatan yang mendorongku. Kamu adalah <em>bintangku yang paling terang</em>, Chantika.
+    </p>
+
+    <p class="para" data-delay="300">
+      Terima kasih sudah hadir dalam hidupku. Terima kasih sudah memilihku. Aku berjanji akan selalu menjaga hatimu dengan segenap kemampuanku, hari demi hari.
+    </p>
+
+    <div class="divider"><span>♡</span></div>
+
+    <p class="para" data-delay="400">
+      Aku mencintaimu bukan karena sempurna — tapi karena kamu adalah kamu, <em>Chantika Ratu Herlambang</em>, yang unik, yang hangat, dan yang selalu membuatku ingin menjadi versi terbaikku.
+    </p>
+
+    <div class="signature">
+      <p class="sign-label">dengan seluruh cintaku,</p>
+      <p class="sign-name">Yang mencintaimu 💕</p>
+    </div>
+  </div>
+
+  <!-- Reasons -->
+  <div class="reasons" id="reasons">
+    <h2 class="reasons-title">Alasan aku mencintaimu ✨</h2>
+    <div class="reason-grid">
+      <div class="reason-card" data-delay="0">
+        <span class="reason-icon">😊</span>
+        <p class="reason-text">Senyummu yang bisa mengubah hari yang buruk menjadi indah seketika</p>
+      </div>
+      <div class="reason-card" data-delay="100">
+        <span class="reason-icon">🌙</span>
+        <p class="reason-text">Cara kamu peduli dengan hal-hal kecil yang sering orang lewatkan</p>
+      </div>
+      <div class="reason-card" data-delay="200">
+        <span class="reason-icon">💫</span>
+        <p class="reason-text">Semangatmu yang menular dan selalu membuatku ingin jadi lebih baik</p>
+      </div>
+      <div class="reason-card" data-delay="300">
+        <span class="reason-icon">🤝</span>
+        <p class="reason-text">Kehadiranmu yang membuatku merasa tidak pernah sendirian</p>
+      </div>
+      <div class="reason-card" data-delay="400">
+        <span class="reason-icon">🌸</span>
+        <p class="reason-text">Kelembutanmu yang seperti bunga — indah dan selalu bikin nyaman</p>
+      </div>
+      <div class="reason-card" data-delay="500">
+        <span class="reason-icon">♾️</span>
+        <p class="reason-text">Dan semua hal tentangmu yang terus aku temukan setiap harinya</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-heart" id="footerHeart">💕</div>
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+// Date
+const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const now = new Date();
+document.getElementById('letterDate').textContent =
+  `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+
+// Canvas hearts & petals
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+
+const particles = [];
+const EMOJIS = ['💕','🌸','✨','💗','🌹','💖','⭐','🌷'];
+
+class Particle {
+  constructor() { this.reset(true); }
+  reset(init = false) {
+    this.x = Math.random() * canvas.width;
+    this.y = init ? Math.random() * canvas.height : -30;
+    this.size = 12 + Math.random() * 14;
+    this.speed = 0.4 + Math.random() * 0.8;
+    this.drift = (Math.random() - 0.5) * 0.6;
+    this.opacity = 0.4 + Math.random() * 0.5;
+    this.emoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    this.rotation = Math.random() * 360;
+    this.rotSpeed = (Math.random() - 0.5) * 1.5;
+  }
+  update() {
+    this.y += this.speed;
+    this.x += this.drift;
+    this.rotation += this.rotSpeed;
+    if (this.y > canvas.height + 40) this.reset();
+  }
+  draw() {
+    ctx.save();
+    ctx.globalAlpha = this.opacity;
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.rotation * Math.PI / 180);
+    ctx.font = `${this.size}px serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(this.emoji, 0, 0);
+    ctx.restore();
+  }
+}
+
+for (let i = 0; i < 28; i++) particles.push(new Particle());
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Click canvas to add burst
+canvas.addEventListener('click', e => {
+  for (let i = 0; i < 5; i++) {
+    const p = new Particle();
+    p.x = e.clientX + (Math.random() - 0.5) * 60;
+    p.y = e.clientY;
+    particles.push(p);
+  }
+});
+
+// Open letter
+function openLetter() {
+  const env = document.getElementById('envelope');
+  const wrap = document.getElementById('envelopeWrap');
+  const flap = document.getElementById('envFlap');
+  const letter = document.getElementById('letter');
+  const reasons = document.getElementById('reasons');
+  const footer = document.getElementById('footerHeart');
+
+  env.classList.add('open');
+
+  setTimeout(() => {
+    wrap.style.transition = 'opacity 0.5s ease';
+    wrap.style.opacity = '0';
+    setTimeout(() => {
+      wrap.style.display = 'none';
+      letter.style.display = 'block';
+      reasons.style.display = 'block';
+      footer.style.display = 'block';
+      revealElements();
+    }, 500);
+  }, 700);
+}
+
+function revealElements() {
+  const paras = document.querySelectorAll('.para');
+  const quote = document.getElementById('quote');
+  const cards = document.querySelectorAll('.reason-card');
+
+  // Observer for paras
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const delay = parseInt(e.target.dataset.delay || 0);
+        setTimeout(() => e.target.classList.add('visible'), delay);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  paras.forEach(p => obs.observe(p));
+
+  // Quote
+  setTimeout(() => {
+    const qObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    });
+    qObs.observe(quote);
+  }, 200);
+
+  // Cards
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const delay = parseInt(e.target.dataset.delay || 0);
+        setTimeout(() => e.target.classList.add('visible'), delay);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(c => cardObs.observe(c));
+}
+</script>
+</body>
+</html>
